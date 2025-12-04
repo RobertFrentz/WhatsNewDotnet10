@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>RuntimeBenchmarks-20251203-193728</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.26100.6899/24H2/2024Update/HudsonValley)
+AMD Ryzen AI 9 HX 370 w/ Radeon 890M 2.00GHz, 1 CPU, 24 logical and 12 physical cores
+.NET SDK 10.0.100
+  [Host]     : .NET 10.0.0 (10.0.0, 10.0.25.52411), X64 RyuJIT x86-64-v4
+  DefaultJob : .NET 10.0.0 (10.0.0, 10.0.25.52411), X64 RyuJIT x86-64-v4
+</code></pre>
+<pre><code></code></pre>
+
+<table>
+<thead><tr><th>Method          </th><th>Mean </th><th>Error</th><th>StdDev</th><th>Ratio</th><th>RatioSD</th><th>Gen0</th><th>Allocated</th><th>Alloc Ratio</th>
+</tr>
+</thead><tbody><tr><td>SumHeapArray</td><td>0.4429 ns</td><td>0.0057 ns</td><td>0.0053 ns</td><td>0.002</td><td>0.00</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>SumStackAlloc</td><td>0.4494 ns</td><td>0.0229 ns</td><td>0.0214 ns</td><td>0.002</td><td>0.00</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>ForIndexSum</td><td>245.7860 ns</td><td>3.7672 ns</td><td>3.5238 ns</td><td>1.000</td><td>0.02</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>ForeachIEnumerableSum</td><td>236.9929 ns</td><td>2.9282 ns</td><td>2.7390 ns</td><td>0.964</td><td>0.02</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>NoCaptureDelegateCalls</td><td>206.3548 ns</td><td>1.3136 ns</td><td>1.2287 ns</td><td>0.840</td><td>0.01</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>CaptureDelegateCalls</td><td>213.0452 ns</td><td>2.0650 ns</td><td>1.8306 ns</td><td>0.867</td><td>0.01</td><td>0.0029</td><td>24 B</td><td>NA</td>
+</tr></tbody></table>
+</body>
+</html>
